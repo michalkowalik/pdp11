@@ -208,7 +208,7 @@ func (t *Full) WriteTerm(address uint32, data uint16) error {
 		if data == 13 {
 			break
 		}
-		t.consoleOut <- string(data & 0x7F)
+		t.consoleOut <- string(rune(data & 0x7F))
 		<-t.done
 
 		t.TPS &= 0xFF7F
@@ -244,5 +244,5 @@ func (t *Full) ReadTerm(address uint32) (uint16, error) {
 }
 
 func (t *Full) AddChar(c byte) {
-	fmt.Errorf("not implemented")
+	_ = c
 }
